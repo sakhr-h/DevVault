@@ -21,6 +21,8 @@ const SES = { root: 's', ik: 'none' };
         'Use basic commands such as `help`, `active`, and `net.show`.',
         'Use the `net.recon` module for passive network observation.',
         'Understand the security and privacy risks of network monitoring.']],
+      ['h', 'Current accuracy note'],
+      ['p', 'According to Bettercap’s current module documentation, `net.recon` periodically reads the system ARP table. `net.probe` is a separate active module that sends discovery packets to addresses in the current subnet. This course uses `net.recon` only and does not enable `net.probe`.'],
       ['h', '2. Ethical and Lab Requirements'],
       ['warn', 'Important: Authorized Lab Only', [
         'All practical exercises in this course must be performed on a local isolated lab network or systems that the student owns or has explicit permission to test.',
@@ -136,4 +138,5 @@ const SES = { root: 's', ik: 'none' };
       e: 'A Caplet is a text file containing Bettercap commands, used to automate a session.' }
   ]
 };
+window.AcademyCurriculum?.prepareCourse(window.COURSES.bettercap);
 })();

@@ -2,6 +2,11 @@ const assert = require('node:assert/strict');
 const C = require('../assets/curriculum.js');
 const S = require('../assets/state.js');
 const A = require('../assets/assessments.js');
+global.window={AcademyCurriculum:C};
+require('../courses/bettercap.js');
+require('../courses/catalog.js');
+require('../courses/expansion.js');
+const courseContent=global.window.COURSES;
 
 const resetMemory = () => Object.keys(S._memory).forEach(k => delete S._memory[k]);
 const set = (k,v) => { S._memory[k] = JSON.stringify(v); };
@@ -11,6 +16,25 @@ assert.equal(new Set(C.courses.map(c=>c.id)).size, 27, 'course IDs are unique');
 assert.deepEqual(C.stageById['stage-0'].courses, ['html-fundamentals','javascript-fundamentals','python-fundamentals','kali','http-web-security','network-logs']);
 assert.deepEqual(C.trackById['track-a'].courses, ['pentest-methodology','owasp-safe-labs','privilege-defenses','pentest-reporting']);
 assert.equal(C.trackById['track-b'].courses.length, 6);
+assert.equal(C.classifications.offensive.length,11);
+assert.equal(C.classifications.defensive.length,12);
+assert.equal(C.classifications.shared.length,4);
+assert.deepEqual(C.orderedCourses.slice(0,6).map(c=>c.id),C.stageById['stage-0'].courses,'All view follows learning-path order');
+assert.equal(C.orderedCourses.filter(c=>c.classification==='offensive'||c.classification==='shared').length,15);
+assert.equal(C.orderedCourses.filter(c=>c.classification==='defensive'||c.classification==='shared').length,16);
+assert.deepEqual(C.nextStep('html-fundamentals'),{type:'course',id:'javascript-fundamentals',label:'JavaScript Fundamentals for Web & Security'});
+assert.deepEqual(C.nextStep('network-logs'),{type:'gate',id:'stage-0',label:'Foundations mastery gate'});
+assert.equal(C.nextStep('pentest-reporting').id,'track-a');
+
+assert.equal(Object.keys(courseContent).length,27);
+for(const [id,course] of Object.entries(courseContent)){
+  assert.ok(course.quiz.length>=3,`${id} has an interactive quiz`);
+  assert.ok(new Set(course.quiz.map(q=>q.a)).size>1,`${id} correct answers are distributed`);
+  course.quiz.forEach(q=>assert.ok(Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length,`${id} answer key is valid`));
+  const text=JSON.stringify(course.sections);
+  assert.match(text,/Current accuracy note/,`${id} includes reviewed technical guidance`);
+  assert.match(text,/https:\/\//,`${id} includes official references`);
+}
 
 for (const target of [...C.stages.slice(0,5), ...C.tracks]) {
   assert.ok(A.bank(target.id).length > 20, `${target.id} bank is larger than a displayed assessment`);
