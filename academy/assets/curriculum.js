@@ -59,5 +59,38 @@
   const courseStage = id => stages.find(s => s.courses.includes(id));
   const courseTrack = id => tracks.find(t => t.courses.includes(id)) || null;
 
-  return Object.freeze({ version:2, passMark:90, courses, stages, tracks, byId, stageById, trackById, courseStage, courseTrack });
+  const classifications = Object.freeze({
+    offensive:['bettercap','osint','beef','file-threats','kali','scanning','wireless','web-scanning','pentest-methodology','owasp-safe-labs','pentest-reporting'],
+    defensive:['network-defenses','wireshark','network-logs','endpoint-linux-hardening','incident-response-hunting','privilege-defenses','threat-modeling','identity-access','tls-pki','secure-cicd','detection-engineering','container-kubernetes'],
+    shared:['http-web-security','html-fundamentals','javascript-fundamentals','python-fundamentals']
+  });
+  const learningOrder = stages.flatMap(stage => stage.courses);
+  const orderIndex = Object.fromEntries(learningOrder.map((id,index)=>[id,index]));
+  const orderedCourses = courses.slice().sort((a,b)=>orderIndex[a.id]-orderIndex[b.id]);
+  courses.forEach(course => {
+    course.classification = classifications.shared.includes(course.id) ? 'shared' : classifications.offensive.includes(course.id) ? 'offensive' : 'defensive';
+    course.pathOrder = orderIndex[course.id];
+  });
+  function prepareCourse(course) {
+    if (!course || course.__answersDistributed) return course;
+    (course.quiz || []).forEach((question,index) => {
+      const count=question.o.length, desired=(Number(course.num)+index)%count, current=question.a;
+      if (current===desired) return;
+      const options=question.o.slice(), correct=options[current];
+      options.splice(current,1); options.splice(desired,0,correct);
+      question.o=options; question.a=desired;
+    });
+    Object.defineProperty(course,'__answersDistributed',{value:true,enumerable:false});
+    return course;
+  }
+  function nextStep(courseId) {
+    const meta=byId[courseId], stage=courseStage(courseId), track=courseTrack(courseId);
+    if (!meta || !stage) return null;
+    const sequence=track ? track.courses : stage.courses, index=sequence.indexOf(courseId);
+    if (index>=0 && index<sequence.length-1) return {type:'course',id:sequence[index+1],label:byId[sequence[index+1]].title};
+    const targetId=track ? track.id : stage.id;
+    return {type:'gate',id:targetId,label:track ? `${track.title} mastery gate` : `${stage.title} mastery gate`};
+  }
+
+  return Object.freeze({ version:2, passMark:90, courses, orderedCourses, learningOrder, classifications, stages, tracks, byId, stageById, trackById, courseStage, courseTrack, prepareCourse, nextStep });
 });
