@@ -5,6 +5,10 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function (C) {
   'use strict';
   const facts = {
+    'computer-fundamentals':['processor memory storage','application resources','operating system coordination'],
+    'networking-fundamentals':['DNS name resolution','router forwarding','HTTPS certificate validation'],
+    'operating-systems':['process identity','file permissions','least privilege'],
+    'command-line':['current working directory','read-only inspection','command side effects'],
     bettercap:['passive inventory','authorized network boundaries','baseline changes'], osint:['source corroboration','privacy minimization','research notes'],
     beef:['browser trust boundaries','session exposure','content security policy'], 'file-threats':['file-type verification','safe isolation','metadata inspection'],
     kali:['least privilege','package provenance','lab snapshots'], 'network-defenses':['authenticated protocols','DHCP and ARP monitoring','segmentation'],
