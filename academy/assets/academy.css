@@ -1078,3 +1078,15 @@ body { background: var(--bg); color: var(--fg); }
  .visual-step + .visual-step { border-inline-start:0; border-top:1px solid var(--border); }
  .study-lesson,.study-quiz,.today-panel { padding:1rem; }
 }
+
+
+.weekly-planner,.project-card,.business-simulator { margin-block:1.25rem; padding:clamp(1rem,3vw,1.5rem); border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--bg-elevated); }
+.weekly-plan-form { display:grid; gap:1rem; }
+.weekly-plan-days { display:flex; flex-wrap:wrap; gap:.55rem; }
+.weekly-day,.project-check { display:inline-flex; align-items:center; gap:.5rem; border:1px solid var(--border); border-radius:3px; padding:.55rem .75rem; background:var(--bg); }
+.weekly-day input,.project-check input { accent-color:var(--accent); }
+.weekly-duration,.simulator-field { display:grid; gap:.4rem; color:var(--fg-muted); font-size:.9rem; }
+.weekly-duration select,.simulator-field input { width:min(100%,18rem); min-height:2.7rem; padding:.55rem; border:1px solid var(--border-strong); border-radius:3px; background:var(--bg-elevated); color:var(--fg); font:inherit; }
+.planner-status,.planner-today,.simulator-result { color:var(--fg-muted); line-height:1.8; }
+.simulator-inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; margin-block:1rem; }
+.simulator-result { border-top:1px solid var(--border); padding-top:1rem; }
