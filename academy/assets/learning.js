@@ -7,9 +7,10 @@
   const deptId=new URLSearchParams(location.search).get('d');
   const dept=D.departments.find(x=>x.id===deptId);
   const statusName=state=>({active:'محتوى جاهز',existing:'دورة موجودة',ready:'مسار موجود',planned:'قيد الإعداد'})[state]||'قيد الإعداد';
+  const courseIdFromLink = href => new URL(href, location.href).searchParams.get('c');
   const progressFor=course=>{
-    if(course[1]==='existing')return S.courseProgress(course[2].split('=c=')[1]);
-    if(course[1]==='active')return saved[course[2].split('=c=')[1]]||{};
+    if(course[1]==='existing')return S.courseProgress(courseIdFromLink(course[2]));
+    if(course[1]==='active')return saved[courseIdFromLink(course[2])]||{};
     return {};
   };
   const header=(eyebrow,title,desc)=>{
@@ -32,8 +33,8 @@
     box.append(session);return box;
   };
   const buildToday=()=>{
-    const ids=['computer-fundamentals','networking-fundamentals','operating-systems','command-line','python-fundamentals','html-fundamentals','javascript-fundamentals','http-web-security','kali','osint'];
-    const names=['كيف يعمل الحاسب','أساسيات الشبكات','أنظمة التشغيل والملفات','سطر الأوامر بأمان','Python للمبتدئين','بناء صفحة HTML','أساسيات JavaScript','كيف يعمل الويب','أساسيات Kali Linux','البحث المفتوح المصدر'];
+    const ids=window.AcademyCurriculum.stageById['stage-0'].courses;
+    const names=['كيف يعمل الحاسب','أساسيات الشبكات','أنظمة التشغيل والملفات','سطر الأوامر بأمان','Python للمبتدئين','بناء صفحة HTML','أساسيات JavaScript','كيف يعمل الويب','أساسيات Kali Linux','سجلات الشبكة'];
     const section=$('section','today-panel'), id=ids.find(x=>!S.courseProgress(x).complete), index=Math.max(0,ids.indexOf(id));
     section.append($('p','eyebrow','خطوتك التالية'),$('h2','learning-section-title',id?names[index]:'أكملت أساسيات البداية'),$('p','',id?'ابدأ بالدرس التالي في ترتيب المتطلبات. معيار الإتقان 90٪؛ خذ وقتك وارجع للمثال عند الحاجة.':'اختر مسارًا تخصصيًا من الأقسام الخمسة وتابع وحداته المتاحة.'));
     const a=$('a','next-step-action',id?'افتح الدرس التالي ←':'استكشف الأقسام ←');a.href=id?'course.html?c='+encodeURIComponent(id):'learning.html';section.append(a);
@@ -106,7 +107,7 @@
         const p=progressFor(c);
         if(c[1]==='existing')card.append($('p','course-progress-text',p.percent+'% من الأنشطة · أفضل اختبار '+Math.round(p.quizBest)+'%'));
         if(c[1]==='active'){
-          const id=c[2].split('=c=')[1], n=(D.courses[id]||{lessons:[]}).lessons.length;
+          const id=courseIdFromLink(c[2]), n=(D.courses[id]||{lessons:[]}).lessons.length;
           card.append($('p','course-progress-text',(p.completedLessons||[]).length+'/'+n+' دروس مكتملة · أفضل اختبار '+Math.round(p.quizBest||0)+'%'));
         }
         const a=$('a','text-link',c[1]==='existing'?'افتح الدرس الحالي ←':'ابدأ الدرس ←');a.href=c[2];card.append(a);
