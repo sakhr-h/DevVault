@@ -96,7 +96,7 @@
     const c = course(id), req = c.requiredActivities || [];
     const completed = req.filter(x => c.completedActivities && c.completedActivities[x]).length;
     const percent = req.length ? Math.round(completed * 100 / req.length) : 0;
-    return { completed, total:req.length, percent, quizBest:Number(c.bestQuizScore)||0, complete:req.length>0 && completed===req.length && (Number(c.bestQuizScore)||0)>=70 };
+    return { completed, total:req.length, percent, quizBest:Number(c.bestQuizScore)||0, complete:req.length>0 && completed===req.length && (Number(c.bestQuizScore)||0)>=(curriculum.passMark||90) };
   }
   function targetCourses(targetId) {
     if (curriculum.stageById[targetId]) return curriculum.stageById[targetId].courses;
