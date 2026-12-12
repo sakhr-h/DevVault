@@ -378,6 +378,10 @@
   }
 
   const visualGuides = {
+    'computer-fundamentals': { title: 'Where application work happens', steps: [['Storage', 'Keeps files between sessions.'], ['Memory', 'Holds active work temporarily.'], ['Processor', 'Runs instructions while the OS coordinates resources.']], remember: 'A busy resource is a clue to investigate, not a diagnosis.', ar: 'التخزين يحفظ، والذاكرة تحفظ العمل مؤقتًا، والمعالج ينفذ التعليمات.' },
+    'networking-fundamentals': { title: 'How a web request reaches a site', steps: [['DNS', 'Finds a network address for the name.'], ['Router', 'Forwards packets toward another network.'], ['HTTPS', 'Protects the web connection and checks the host certificate.']], remember: 'DNS and HTTPS solve different problems; neither proves a site is honest.', ar: 'DNS يعثر على العنوان، والموجّه يمرر البيانات، وHTTPS يحمي الاتصال.' },
+    'operating-systems': { title: 'How an app gets controlled access', steps: [['User', 'Signs in with an identity.'], ['Process', 'Runs the application.'], ['Permission', 'Limits files and resources the process can use.']], remember: 'Use the least privilege needed for the task.', ar: 'الهوية تشغّل العملية، والصلاحيات تحدد ما تستطيع الوصول إليه.' },
+    'command-line': { title: 'What happens when you type a command', steps: [['Terminal', 'Receives your text input.'], ['Shell', 'Interprets the command and parameters.'], ['System', 'Runs it with your account permissions and returns output.']], remember: 'Read the command before you run it, especially if it changes files.', ar: 'الطرفية تستقبل الأمر، والصدفة تفسره، والنظام ينفذه بصلاحيات حسابك.' },
     'html-fundamentals': { title: 'Build a page that people and browsers can understand', steps: [['Structure', 'Place content in meaningful page regions.'], ['Label', 'Give each form field a clear, connected label.'], ['Check', 'The server validates submitted data too.']], remember: 'Good structure helps assistive tools; a label is not a security check.', ar: 'الصفحة لها هيكل واضح، وكل حقل له اسم، والخادم يتحقق من البيانات.' },
     'javascript-fundamentals': { title: 'Follow what happens after a user action', steps: [['Action', 'A person clicks or submits a form.'], ['Handler', 'A function receives the event and checks the value.'], ['Display', 'Show plain text safely with textContent.']], remember: 'Treat user input as data, not as page markup.', ar: 'تعامل مع إدخال المستخدم كبيانات، وليس ككود للصفحة.' },
     'python-fundamentals': { title: 'Turn a file into a useful, checked result', steps: [['Read', 'Open an approved local sample.'], ['Check', 'Parse it and handle missing or invalid values.'], ['Report', 'Show a clear result and any errors.']], remember: 'Reading a file does not make its contents trustworthy.', ar: 'اقرأ الملف، افحص بياناته، ثم اعرض النتيجة بوضوح.' },
@@ -486,11 +490,11 @@
       if (index >= course.quiz.length) {
         const percent = correct * 100 / course.quiz.length;
         S.recordQuiz(id, { score: correct, total: course.quiz.length, percent, answers });
-        if (percent >= 70) S.setActivity(id, 'quiz', true);
+        if (percent >= (C.passMark || 90)) S.setActivity(id, 'quiz', true);
         refresh();
         box.append(
           el('h3', 'text-xl font-semibold text-center', `Score: ${correct}/${course.quiz.length} (${percent.toFixed(0)}%)`),
-          para(percent >= 70 ? 'Course quiz passed. Complete the remaining activities to make the gate available.' : 'Review the explanations and retry. Incorrect answers were added to My Mistakes.', 'text-slate-300 my-3 text-center')
+          para(percent >= (C.passMark || 90) ? 'Course quiz passed. Complete the remaining activities to make the gate available.' : 'Review the explanations and retry. Incorrect answers were added to My Mistakes.', 'text-slate-300 my-3 text-center')
         );
         const r = el('button', 'next-step-action', 'Retake');
         r.onclick = () => { index = 0; correct = 0; answers.length = 0; draw(); };
@@ -623,7 +627,7 @@
     const refresh = () => {
       const p = S.courseProgress(meta.id);
       const state = S.course(meta.id);
-      progressText.textContent = `${p.percent}% complete · quiz best ${Math.round(p.quizBest)}% (pass: 70%)`;
+      progressText.textContent = `${p.percent}% complete · quiz best ${Math.round(p.quizBest)}% (pass: ${C.passMark || 90}%)`;
       progressBar.firstChild.style.width = p.percent + '%';
       sections.forEach(sec => {
         buttons[sec.id]._mark.textContent = state.completedActivities?.[sec.id] ? '✓' : String(sections.indexOf(sec) + 1).padStart(2, '0');
@@ -653,7 +657,7 @@
         el('label', 'activity-complete', '', (() => {
           const cb = el('input'); cb.type = 'checkbox'; cb.checked = !!S.course(meta.id).completedActivities?.[sec.id];
           cb.onchange = () => {
-            if (sec.id === 'quiz' && cb.checked && S.courseProgress(meta.id).quizBest < 70) { cb.checked = false; return toast('Pass the course quiz before completing this activity.'); }
+            if (sec.id === 'quiz' && cb.checked && S.courseProgress(meta.id).quizBest < (C.passMark || 90)) { cb.checked = false; return toast('Score at least 90% on the course quiz before completing this activity.'); }
             S.setActivity(meta.id, sec.id, cb.checked); refresh();
           };
           return cb;
