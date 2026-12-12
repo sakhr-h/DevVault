@@ -6,6 +6,10 @@
   'use strict';
 
   const courses = [
+    ['28','computer-fundamentals','How a Computer Works',0,'Computing Fundamentals','30–45 min','Understand processor, memory, storage, and how the operating system coordinates an application.','computer cpu memory storage'],
+    ['29','networking-fundamentals','Networking: How Devices Exchange Data',0,'Networking','35–50 min','Trace a browser request through DNS, routing, HTTPS, and the server response.','networking dns ip router https'],
+    ['30','operating-systems','Operating Systems: Apps, Files and Permissions',0,'Operating Systems','30–45 min','Understand processes, files, identities, and permissions before using security tools.','operating system process files permissions'],
+    ['31','command-line','Command Line: Read Before You Run',0,'Command Line','25–40 min','Use safe PowerShell and Linux commands to inspect your own folders.','command line powershell shell terminal'],
     ['01','bettercap','Bettercap Fundamentals & Passive Network Reconnaissance',1,'Network Security','45–60 min','Passive inventory, trust boundaries, monitoring and defensive validation.','network passive inventory monitoring'],
     ['02','osint','OSINT Fundamentals & Passive Information Gathering',1,'OSINT','35–45 min','Ethical passive research, source evaluation, privacy, and documentation.','osint passive privacy sources'],
     ['03','beef','BeEF Architecture & Browser Security Concepts',3,'Browser Security','35–45 min','Browser trust boundaries, architecture, detection, and defenses.','browser architecture session defense'],
@@ -37,11 +41,11 @@
     num: row[0], id: row[1], title: row[2], stage: row[3], category: row[4], duration: row[5],
     description: row[6], keywords: row[7], track: row[8] || null,
     level: row[3] === 0 ? 'Foundation' : row[3] < 3 ? 'Beginner' : row[3] < 5 ? 'Intermediate' : 'Specialization',
-    module: row[1] === 'bettercap' ? 'courses/bettercap.js' : Number(row[0]) <= 17 ? 'courses/catalog.js' : 'courses/expansion.js'
+    module: ['computer-fundamentals','networking-fundamentals','operating-systems','command-line'].includes(row[1]) ? 'courses/foundations.js' : row[1] === 'bettercap' ? 'courses/bettercap.js' : Number(row[0]) <= 17 ? 'courses/catalog.js' : 'courses/expansion.js'
   }));
 
   const stages = [
-    { id:'stage-0', number:0, title:'Foundations', ar:'الأساسيات', courses:['html-fundamentals','javascript-fundamentals','python-fundamentals','kali','http-web-security','network-logs'] },
+    { id:'stage-0', number:0, title:'Foundations', ar:'الأساسيات', courses:['computer-fundamentals','networking-fundamentals','operating-systems','command-line','python-fundamentals','html-fundamentals','javascript-fundamentals','http-web-security','kali','network-logs'] },
     { id:'stage-1', number:1, title:'Observation & Analysis', ar:'الملاحظة والتحليل', courses:['osint','bettercap','wireshark'] },
     { id:'stage-2', number:2, title:'Authorized Assessment & Defense', ar:'التقييم المصرح والدفاع', courses:['network-defenses','scanning','web-scanning'] },
     { id:'stage-3', number:3, title:'Threat Mechanics', ar:'آليات التهديد', courses:['beef','file-threats','wireless'], retentionFrom:'stage-1' },
@@ -62,7 +66,7 @@
   const classifications = Object.freeze({
     offensive:['bettercap','osint','beef','file-threats','kali','scanning','wireless','web-scanning','pentest-methodology','owasp-safe-labs','pentest-reporting'],
     defensive:['network-defenses','wireshark','network-logs','endpoint-linux-hardening','incident-response-hunting','privilege-defenses','threat-modeling','identity-access','tls-pki','secure-cicd','detection-engineering','container-kubernetes'],
-    shared:['http-web-security','html-fundamentals','javascript-fundamentals','python-fundamentals']
+    shared:['http-web-security','html-fundamentals','javascript-fundamentals','python-fundamentals','computer-fundamentals','networking-fundamentals','operating-systems','command-line']
   });
   const learningOrder = stages.flatMap(stage => stage.courses);
   const orderIndex = Object.fromEntries(learningOrder.map((id,index)=>[id,index]));
