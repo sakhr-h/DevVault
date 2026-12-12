@@ -87,12 +87,12 @@
     {id:'finance',title:'Financial literacy and management',ar:'الثقافة المالية والإدارة المالية',summary:'تعلم الميزانية والتدفق النقدي والربحية قبل الانتقال إلى المالية التجارية.',href:null,status:'active',courses:[['Personal budgeting foundations','active','study-course.html?c=finance-basics'],['Accounting and financial statements','planned'],['Cash flow and break-even planning','planned'],['Saudi Zakat and VAT basics','planned'],['Business forecasts and reserves','planned']]}
   ];
   const roadmap = [
-    {period:'Months 1–3',focus:'Computer, network and OS foundations; Python; personal budgeting.'},
-    {period:'Months 4–6',focus:'Linux and cybersecurity basics; HTML/CSS; Git; business fundamentals.'},
-    {period:'Months 7–9',focus:'Safe labs; JavaScript and SQL; AI foundations; customer research.'},
-    {period:'Months 10–12',focus:'Network and web security; backend; sales; portfolio projects.'},
-    {period:'Months 13–18',focus:'Security operations; machine learning and LLMs; accounting and management.'},
-    {period:'Months 19–24',focus:'Advanced projects; AI automation; entrepreneurship and company simulation.'}
+    {period:'الأشهر 1–3',focus:'أساسيات الحاسب والشبكات وأنظمة التشغيل، ومبادئ Python، وتنظيم الميزانية الشخصية.'},
+    {period:'الأشهر 4–6',focus:'أساسيات Linux والأمن السيبراني، وبناء صفحات HTML وCSS، واستخدام Git، ومدخل الأعمال.'},
+    {period:'الأشهر 7–9',focus:'مختبرات آمنة، وJavaScript وSQL، ومبادئ الذكاء الاصطناعي، وفهم العملاء.'},
+    {period:'الأشهر 10–12',focus:'أمن الشبكات والويب، وتطوير واجهات وخدمات خلفية، ومهارات البيع، ومشروعات ملف الأعمال.'},
+    {period:'الأشهر 13–18',focus:'عمليات الأمن، وتعلم الآلة والنماذج اللغوية، والمحاسبة والإدارة.'},
+    {period:'الأشهر 19–24',focus:'مشروعات متقدمة، وأتمتة بالذكاء الاصطناعي، وريادة الأعمال ومحاكاة تشغيل منشأة.'}
   ];
   window.DevVaultLearning = Object.freeze({verified,refs,courses,departments,roadmap});
 })();
