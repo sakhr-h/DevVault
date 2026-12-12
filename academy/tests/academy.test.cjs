@@ -7,6 +7,8 @@ require('../courses/bettercap.js');
 require('../courses/catalog.js');
 require('../courses/expansion.js');
 require('../courses/foundations.js');
+require('../assets/learning-data.js');
+const learningContent=global.window.DevVaultLearning;
 const courseContent=global.window.COURSES;
 
 const resetMemory = () => Object.keys(S._memory).forEach(k => delete S._memory[k]);
@@ -28,6 +30,18 @@ assert.deepEqual(C.nextStep('network-logs'),{type:'gate',id:'stage-0',label:'Fou
 assert.equal(C.nextStep('pentest-reporting').id,'track-a');
 
 assert.equal(Object.keys(courseContent).length,31);
+assert.equal(learningContent.departments.length,5,'all five learning departments are listed');
+assert.equal(learningContent.roadmap.length,6,'the roadmap covers all six periods');
+for(const id of ['ai-basics','business-basics','finance-basics']){
+  const course=learningContent.courses[id];
+  assert.ok(course,'active course data exists for '+id);
+  assert.equal(course.lessons.length,5,id+' has five guided lessons');
+  assert.equal(course.questions.length,10,id+' has a ten-question mastery check');
+  for(const lesson of course.lessons){
+    assert.ok(lesson.why&&lesson.teach&&lesson.example&&lesson.practice.length>=2,id+' lesson explains and applies the concept');
+    assert.ok(lesson.resource.url.startsWith('https://'),id+' lesson links to its resource');
+  }
+}
 for(const [id,course] of Object.entries(courseContent)){
   assert.ok(course.quiz.length>=3,`${id} has an interactive quiz`);
   assert.ok(new Set(course.quiz.map(q=>q.a)).size>1,`${id} correct answers are distributed`);
