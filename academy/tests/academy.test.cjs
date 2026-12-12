@@ -13,7 +13,7 @@ const resetMemory = () => Object.keys(S._memory).forEach(k => delete S._memory[k
 const set = (k,v) => { S._memory[k] = JSON.stringify(v); };
 
 assert.equal(C.courses.length, 31, 'registry has 31 unique courses');
-assert.equal(new Set(C.courses.map(c=>c.id)).size, 27, 'course IDs are unique');
+assert.equal(new Set(C.courses.map(c=>c.id)).size, 31, 'course IDs are unique');
 assert.deepEqual(C.stageById['stage-0'].courses, ['computer-fundamentals','networking-fundamentals','operating-systems','command-line','python-fundamentals','html-fundamentals','javascript-fundamentals','http-web-security','kali','network-logs']);
 assert.deepEqual(C.trackById['track-a'].courses, ['pentest-methodology','owasp-safe-labs','privilege-defenses','pentest-reporting']);
 assert.equal(C.trackById['track-b'].courses.length, 6);
