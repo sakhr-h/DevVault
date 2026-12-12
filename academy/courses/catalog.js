@@ -73,7 +73,7 @@ D.forEach((d,i)=>{
  mkSection('threat-model','Risks','What can go wrong',[['p',d.risks]]),
  mkSection('detection','Check it','How to check your understanding',[['p',d.detect],['h','Use this simple check'],['ol',['What did you directly observe?','What are you inferring from it?','What second source could confirm or challenge that interpretation?']]]),
  mkSection('mitigation','Make it safer','How to reduce the risk',[['p',d.mitigate],['h','Before you finish'],['p','Name the control, the person responsible for it, and one safe way to verify that it worked.']]),
- mkSection('quiz','Review','Check what you learned',[['p','Answer from memory first. Read the feedback after each answer; you need 70% on this quiz to make the stage review available.'],['h','Official references'],['refs',refs],['quiz']])
+ mkSection('quiz','Review','Check what you learned',[['p','Answer from memory first. Read the feedback after each answer; you need 90% on this quiz to make the stage review available.'],['h','Official references'],['refs',refs],['quiz']])
  ];
  const category=({osint:'OSINT',beef:'Browser Security','file-threats':'Threat Analysis',kali:'Linux','network-defenses':'Network Defense',scanning:'Assessment',wireless:'Wireless',wireshark:'Traffic Analysis'}[d.id] || 'Security & Development');
  window.COURSES[d.id]={num:d.num,title:d.title,level:'Beginner',category,duration:'35–55 minutes',desc:d.desc,ar:'يركّز هذا الدرس على الفهم والتحليل الدفاعي ضمن نطاق مصرح به فقط. لا تختبر أنظمة أو شبكات دون تصريح مكتوب.',sections,quiz};
