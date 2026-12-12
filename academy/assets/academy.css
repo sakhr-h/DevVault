@@ -1090,3 +1090,5 @@ body { background: var(--bg); color: var(--fg); }
 .planner-status,.planner-today,.simulator-result { color:var(--fg-muted); line-height:1.8; }
 .simulator-inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:1rem; margin-block:1rem; }
 .simulator-result { border-top:1px solid var(--border); padding-top:1rem; }
+
+.course-english-title { margin:-.4rem 0 .6rem; color:var(--fg-subtle); font-size:.82rem; }
