@@ -31,5 +31,8 @@ jobs:
           node --check academy/assets/academy.js
           node --check academy/courses/expansion.js
           node --check academy/courses/foundations.js
+          node --check academy/assets/learning-data.js
+          node --check academy/assets/learning.js
+          node --check academy/assets/study-course.js
       - name: Run Academy tests
         run: node academy/tests/academy.test.cjs
