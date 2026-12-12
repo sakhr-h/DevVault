@@ -6,27 +6,28 @@ global.window={AcademyCurriculum:C};
 require('../courses/bettercap.js');
 require('../courses/catalog.js');
 require('../courses/expansion.js');
+require('../courses/foundations.js');
 const courseContent=global.window.COURSES;
 
 const resetMemory = () => Object.keys(S._memory).forEach(k => delete S._memory[k]);
 const set = (k,v) => { S._memory[k] = JSON.stringify(v); };
 
-assert.equal(C.courses.length, 27, 'registry has 27 unique courses');
+assert.equal(C.courses.length, 31, 'registry has 31 unique courses');
 assert.equal(new Set(C.courses.map(c=>c.id)).size, 27, 'course IDs are unique');
-assert.deepEqual(C.stageById['stage-0'].courses, ['html-fundamentals','javascript-fundamentals','python-fundamentals','kali','http-web-security','network-logs']);
+assert.deepEqual(C.stageById['stage-0'].courses, ['computer-fundamentals','networking-fundamentals','operating-systems','command-line','python-fundamentals','html-fundamentals','javascript-fundamentals','http-web-security','kali','network-logs']);
 assert.deepEqual(C.trackById['track-a'].courses, ['pentest-methodology','owasp-safe-labs','privilege-defenses','pentest-reporting']);
 assert.equal(C.trackById['track-b'].courses.length, 6);
 assert.equal(C.classifications.offensive.length,11);
 assert.equal(C.classifications.defensive.length,12);
-assert.equal(C.classifications.shared.length,4);
-assert.deepEqual(C.orderedCourses.slice(0,6).map(c=>c.id),C.stageById['stage-0'].courses,'All view follows learning-path order');
+assert.equal(C.classifications.shared.length,8);
+assert.deepEqual(C.orderedCourses.slice(0,10).map(c=>c.id),C.stageById['stage-0'].courses,'All view follows learning-path order');
 assert.equal(C.orderedCourses.filter(c=>c.classification==='offensive'||c.classification==='shared').length,15);
 assert.equal(C.orderedCourses.filter(c=>c.classification==='defensive'||c.classification==='shared').length,16);
 assert.deepEqual(C.nextStep('html-fundamentals'),{type:'course',id:'javascript-fundamentals',label:'JavaScript Fundamentals for Web & Security'});
 assert.deepEqual(C.nextStep('network-logs'),{type:'gate',id:'stage-0',label:'Foundations mastery gate'});
 assert.equal(C.nextStep('pentest-reporting').id,'track-a');
 
-assert.equal(Object.keys(courseContent).length,27);
+assert.equal(Object.keys(courseContent).length,31);
 for(const [id,course] of Object.entries(courseContent)){
   assert.ok(course.quiz.length>=3,`${id} has an interactive quiz`);
   assert.ok(new Set(course.quiz.map(q=>q.a)).size>1,`${id} correct answers are distributed`);
