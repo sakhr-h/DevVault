@@ -15,12 +15,34 @@
   const header=(eyebrow,title,desc)=>{
     app.append($('p','eyebrow',eyebrow),$('h1','learning-title',title),$('p','learning-intro',desc));
   };
+  const buildPlanner=()=>{
+    const box=$('section','weekly-planner');
+    box.append($('p','eyebrow','خطة أسبوعية بسيطة'),$('h2','learning-section-title','قسّم التعلم على أيام تناسبك'),$('p','learning-intro','اختر أيامًا ومدة جلسة. تحفظ الخطة على هذا الجهاز فقط؛ لا تُرسل بيانات إلى خدمة خارجية.'));
+    const days=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+    let prefs={days:[0,2,4],minutes:30};
+    try{prefs=JSON.parse(localStorage.getItem('devvault_weekly_plan_v1')||'null')||prefs}catch(_){}
+    const form=$('form','weekly-plan-form');
+    const choices=$('div','weekly-plan-days');
+    days.forEach((day,i)=>{const label=$('label','weekly-day');const input=document.createElement('input');input.type='checkbox';input.value=String(i);input.checked=(prefs.days||[]).includes(i);label.append(input,$('span','',day));choices.append(label);});
+    const duration=$('label','weekly-duration');duration.append($('span','','مدة الجلسة'),(()=>{const s=document.createElement('select');s.className='filter-select';[20,30,45,60].forEach(n=>{const o=document.createElement('option');o.value=String(n);o.textContent=n+' دقيقة';s.append(o);});s.value=String(prefs.minutes||30);return s;})());
+    const submit=$('button','primary-button','حفظ الخطة');submit.type='submit';form.append(choices,duration,submit);form.addEventListener('submit',e=>{e.preventDefault();prefs={days:[...choices.querySelectorAll('input:checked')].map(x=>Number(x.value)),minutes:Number(duration.querySelector('select').value)};localStorage.setItem('devvault_weekly_plan_v1',JSON.stringify(prefs));status.textContent=prefs.days.length?'انحفظت خطتك على هذا الجهاز.':'اختر يومًا واحدًا على الأقل حتى تظهر جلسة مقترحة.';});
+    box.append(form);const status=$('p','planner-status','');box.append(status);
+    const today=new Date().getDay(), todayLabel=days[today];
+    const session=$('p','planner-today',prefs.days.includes(today)?'جلسة اليوم ('+todayLabel+') · '+prefs.minutes+' دقيقة. خذ الدرس التالي بالترتيب.':'اليوم ('+todayLabel+') يوم راحة حسب خطتك. تستطيع تعديل الأيام متى شئت.');
+    box.append(session);return box;
+  };
+  const buildToday=()=>{
+    const ids=['computer-fundamentals','networking-fundamentals','operating-systems','command-line','python-fundamentals','html-fundamentals','javascript-fundamentals','http-web-security','kali','osint'];
+    const names=['كيف يعمل الحاسب','أساسيات الشبكات','أنظمة التشغيل والملفات','سطر الأوامر بأمان','Python للمبتدئين','بناء صفحة HTML','أساسيات JavaScript','كيف يعمل الويب','أساسيات Kali Linux','البحث المفتوح المصدر'];
+    const section=$('section','today-panel'), id=ids.find(x=>!S.courseProgress(x).complete), index=Math.max(0,ids.indexOf(id));
+    section.append($('p','eyebrow','خطوتك التالية'),$('h2','learning-section-title',id?names[index]:'أكملت أساسيات البداية'),$('p','',id?'ابدأ بالدرس التالي في ترتيب المتطلبات. معيار الإتقان 90٪؛ خذ وقتك وارجع للمثال عند الحاجة.':'اختر مسارًا تخصصيًا من الأقسام الخمسة وتابع وحداته المتاحة.'));
+    const a=$('a','next-step-action',id?'افتح الدرس التالي ←':'استكشف الأقسام ←');a.href=id?'course.html?c='+encodeURIComponent(id):'learning.html';section.append(a);
+    return section;
+  };
   const renderAll=()=>{
     document.title='مسارات التعلم | DevVault Academy';
     header('DEVVAULT / LEARNING','رحلتك التعليمية، مرتبة من الأساس','ابدأ بالأساسيات التي تحتاجها، ثم تقدّم في خمسة مجالات مرتبطة بهدفك المهني. المسار قابل للتعديل، ولا نعرض الدروس قيد الإعداد كأنها مكتملة.');
-    const current=$('section','today-panel');
-    current.append($('p','eyebrow','ابدأ من هنا'),$('h2','', 'كمّل أساسيات الحاسب والشبكات'),$('p','', 'ترتيب البداية يمر بالحاسب والشبكات وأنظمة التشغيل والطرفية، ثم يدخل إلى البرمجة والأمن السيبراني.'),(()=>{const a=$('a','next-step-action','افتح المسار الأساسي ←');a.href='index.html#learning-path';return a;})());
-    app.append(current);
+    app.append(buildToday(),buildPlanner());
     const grid=$('section','department-grid learning-departments');
     D.departments.forEach((d,i)=>{
       const a=$('a','department-card');
