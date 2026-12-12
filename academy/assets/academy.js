@@ -85,10 +85,11 @@
           <span class="brand-mark" aria-hidden="true"></span>
           <span>
             <span class="brand-text">DevVault</span>
-            <span class="brand-sub">Cybersecurity Academy</span>
+            <span class="brand-sub">DevVault Academy</span>
           </span>
         </a>
         <nav class="nav" aria-label="Main navigation">
+          <a href="learning.html" class="nav-link">Learning paths</a>
           <a href="mistakes.html" class="nav-link" ${document.body.dataset.page === 'mistakes' ? 'aria-current="page"' : ''}>My Mistakes</a>
           <details class="nav-menu">
             <summary>Courses ▾</summary>
