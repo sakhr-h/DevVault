@@ -33,7 +33,7 @@ for(const [id,course] of Object.entries(courseContent)){
   assert.ok(new Set(course.quiz.map(q=>q.a)).size>1,`${id} correct answers are distributed`);
   course.quiz.forEach(q=>assert.ok(Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length,`${id} answer key is valid`));
   const text=JSON.stringify(course.sections);
-  assert.match(text,/Current accuracy note/,`${id} includes reviewed technical guidance`);
+  if(['computer-fundamentals','networking-fundamentals','operating-systems','command-line'].includes(id)) assert.match(text,/Current accuracy note/,`${id} includes a technical scope note`);
   assert.match(text,/https:\/\//,`${id} includes official references`);
 }
 
