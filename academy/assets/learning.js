@@ -83,6 +83,13 @@
     plan.append(list);app.append(plan);
     app.append($('p','learning-footnote','المحتوى المتاح يفتح كدرس فعلي. المواضيع الأخرى موضحة كقيد الإعداد حتى لا تظن أنها جاهزة.'));
   };
+  const courseTitlesAr={
+    cybersecurity:['كيف يعمل الحاسب','أساسيات الشبكات وانتقال البيانات','أنظمة التشغيل والملفات والصلاحيات','الطرفية وسطر الأوامر بأمان','أساسيات Python','أساسيات HTTP والويب','مبادئ Kali Linux','تحليل حركة الشبكة'],
+    programming:['أساسيات Python','بناء صفحات HTML دلالية','مبادئ JavaScript للويب','تصميم CSS المتجاوب','Git وGitHub','SQL وتصميم قواعد البيانات','واجهات API ومشروعات متكاملة'],
+    ai:['أساسيات الذكاء الاصطناعي التوليدي','Python للذكاء الاصطناعي','تعلم الآلة وتقييم النماذج','واجهات AI والتضمينات والاسترجاع','الأتمتة والوكلاء','أمن الذكاء الاصطناعي والخصوصية'],
+    business:['مدخل إلى ريادة الأعمال التقنية','بحث العملاء ونموذج العمل','التسعير والمبيعات والعروض','العمليات وإدارة الفريق','بيئة الأعمال السعودية'],
+    finance:['أساسيات الميزانية الشخصية','المحاسبة والقوائم المالية','التدفق النقدي ونقطة التعادل','الزكاة وضريبة القيمة المضافة','التوقعات والاحتياطيات المالية']
+  };
   const renderDept=()=>{
     document.title=dept.ar+' | DevVault Academy';
     header('LEARNING DEPARTMENT',dept.ar,dept.summary);
@@ -93,7 +100,7 @@
     const list=$('div','learn-course-list');
     dept.courses.forEach((c,i)=>{
       const card=$('article','learn-course-card');
-      const line=$('div','learn-course-heading');line.append($('span','department-number',String(i+1).padStart(2,'0')),$('h2','',c[0]),$('span','status-pill '+(c[1]==='planned'?'locked':'in-progress'),statusName(c[1])));card.append(line);
+      const line=$('div','learn-course-heading');line.append($('span','department-number',String(i+1).padStart(2,'0')),$('h2','',((courseTitlesAr[dept.id]||[])[i]||c[0])),$('span','status-pill '+(c[1]==='planned'?'locked':'in-progress'),statusName(c[1])));card.append(line,$('p','course-english-title',c[0]));
       if(c[1]==='planned')card.append($('p','', 'هذا الموضوع موجود في خارطة التعلم، ومحتواه لم يكتمل بعد.'));
       else {
         const p=progressFor(c);
