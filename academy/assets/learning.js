@@ -39,6 +39,30 @@
     const a=$('a','next-step-action',id?'افتح الدرس التالي ←':'استكشف الأقسام ←');a.href=id?'course.html?c='+encodeURIComponent(id):'learning.html';section.append(a);
     return section;
   };
+  const projectData={
+    cybersecurity:{title:'ارسم رحلة اتصال ويب',desc:'ارسم المسار من اسم الموقع إلى DNS والموجّه واتصال HTTPS والخادم. اكتب بجانب كل خطوة ما الذي لا تثبته.',lesson:'networking-fundamentals'},
+    programming:{title:'أنشئ صفحة تعريف بسيطة',desc:'اكتب صفحة بعنوان وفقرة ونموذج تواصل بعناوين واضحة. راجع هل يمكن استخدام النموذج بلوحة المفاتيح.',lesson:'html-fundamentals'},
+    ai:{title:'تحقق من إجابة نموذج',desc:'اكتب سؤالًا غير حساس، ثم استخرج ادعاءً واحدًا وقارنه بمصدر أولي. سجّل ما صح وما لم يُتحقق منه.',lesson:'ai-basics'},
+    business:{title:'اختبر مشكلة قبل بناء الحل',desc:'اكتب ثلاثة أسئلة مقابلة محايدة لمشكلة افتراضية. افصل بين ما قاله العميل وما استنتجته.',lesson:'business-basics'},
+    finance:{title:'ابنِ ميزانية افتراضية',desc:'استخدم أرقامًا خيالية للدخل والمصروف والادخار، ثم قارن المجموع بالدخل.',lesson:'finance-basics'}
+  };
+  const buildProject=deptId=>{
+    const p=projectData[deptId];if(!p)return null;
+    const card=$('section','project-card');card.append($('p','eyebrow','تطبيق عملي · تتبع ذاتي'),$('h2','learning-section-title',p.title),$('p','',p.desc));
+    let checked=false;try{checked=JSON.parse(localStorage.getItem('devvault_project_checks_v1')||'{}')[deptId]===true}catch(_){}
+    const label=$('label','project-check'),input=document.createElement('input');input.type='checkbox';input.checked=checked;label.append(input,$('span','',checked?'سجلت أنني أنجزت التطبيق':'أنجزته؟ علّم هذا المربع على هذا الجهاز'));
+    input.addEventListener('change',()=>{let saved={};try{saved=JSON.parse(localStorage.getItem('devvault_project_checks_v1')||'{}')}catch(_){}saved[deptId]=input.checked;localStorage.setItem('devvault_project_checks_v1',JSON.stringify(saved));label.querySelector('span').textContent=input.checked?'سجلت أنني أنجزت التطبيق':'أنجزته؟ علّم هذا المربع على هذا الجهاز';});
+    card.append(label);const a=$('a','text-link','افتح الدرس المرتبط ←');a.href='course.html?c='+encodeURIComponent(p.lesson);card.append(a);return card;
+  };
+  const buildBusinessSimulator=()=>{
+    const box=$('section','business-simulator');box.append($('p','eyebrow','مختبر افتراضي · لا يحفظ أرقامك'),$('h2','learning-section-title','جرّب نقطة التعادل'));
+    const form=$('div','simulator-inputs');
+    const addField=(labelText,id,value)=>{const label=$('label','simulator-field',labelText);const input=document.createElement('input');input.id=id;input.type='number';input.min='0';input.step='any';input.value=String(value);input.inputMode='decimal';label.append(input);form.append(label);return input;};
+    const fixed=addField('التكاليف الثابتة للفترة (ريال)','simFixed',5000),price=addField('سعر الوحدة (ريال)','simPrice',100),variable=addField('التكلفة المتغيرة للوحدة (ريال)','simVariable',40),units=addField('وحدات تتوقع بيعها','simUnits',100);
+    const result=$('div','simulator-result');result.setAttribute('aria-live','polite');
+    const update=()=>{const f=Math.max(0,Number(fixed.value)||0),p=Math.max(0,Number(price.value)||0),v=Math.max(0,Number(variable.value)||0),n=Math.max(0,Number(units.value)||0);result.replaceChildren();if(p<=v){result.append($('strong','','عدّل الأرقام: يجب أن يكون السعر أعلى من التكلفة المتغيرة في هذا المثال.'));return;}const be=Math.ceil(f/(p-v)),profit=(p-v)*n-f;result.append($('p','','نقطة التعادل التقريبية: '+be+' وحدة.'),$('p','','النتيجة التشغيلية في هذا السيناريو: '+profit.toLocaleString('ar-SA')+' ريال.'),$('p','learning-footnote','حساب مبسط يفترض ثبات السعر والتكلفة والطلب، ولا يشمل الضرائب أو التمويل أو عوامل السوق. غيّر الافتراضات ولا تعتبر الناتج توقعًا مضمونًا.'));};
+    [fixed,price,variable,units].forEach(x=>x.addEventListener('input',update));box.append(form,result);update();return box;
+  };
   const renderAll=()=>{
     document.title='مسارات التعلم | DevVault Academy';
     header('DEVVAULT / LEARNING','رحلتك التعليمية، مرتبة من الأساس','ابدأ بالأساسيات التي تحتاجها، ثم تقدّم في خمسة مجالات مرتبطة بهدفك المهني. المسار قابل للتعديل، ولا نعرض الدروس قيد الإعداد كأنها مكتملة.');
@@ -83,6 +107,8 @@
       list.append(card);
     });
     app.append(list);
+    const project=buildProject(dept.id);if(project)app.append(project);
+    if(dept.id==='business')app.append(buildBusinessSimulator());
     if(dept.id==='finance'||dept.id==='business')app.append($('p','learning-footnote','المعلومات النظامية والضريبية تتغير حسب الحالة والتاريخ. الروابط التعليمية هنا ليست استشارة قانونية أو ضريبية؛ ارجع إلى المصدر الرسمي الحالي قبل أي قرار تجاري.'));
   };
   if(!dept)renderAll();else renderDept();
