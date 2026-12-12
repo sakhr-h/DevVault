@@ -40,11 +40,11 @@
     return section;
   };
   const projectData={
-    cybersecurity:{title:'ارسم رحلة اتصال ويب',desc:'ارسم المسار من اسم الموقع إلى DNS والموجّه واتصال HTTPS والخادم. اكتب بجانب كل خطوة ما الذي لا تثبته.',lesson:'networking-fundamentals'},
-    programming:{title:'أنشئ صفحة تعريف بسيطة',desc:'اكتب صفحة بعنوان وفقرة ونموذج تواصل بعناوين واضحة. راجع هل يمكن استخدام النموذج بلوحة المفاتيح.',lesson:'html-fundamentals'},
-    ai:{title:'تحقق من إجابة نموذج',desc:'اكتب سؤالًا غير حساس، ثم استخرج ادعاءً واحدًا وقارنه بمصدر أولي. سجّل ما صح وما لم يُتحقق منه.',lesson:'ai-basics'},
-    business:{title:'اختبر مشكلة قبل بناء الحل',desc:'اكتب ثلاثة أسئلة مقابلة محايدة لمشكلة افتراضية. افصل بين ما قاله العميل وما استنتجته.',lesson:'business-basics'},
-    finance:{title:'ابنِ ميزانية افتراضية',desc:'استخدم أرقامًا خيالية للدخل والمصروف والادخار، ثم قارن المجموع بالدخل.',lesson:'finance-basics'}
+    cybersecurity:{title:'ارسم رحلة اتصال ويب',desc:'ارسم المسار من اسم الموقع إلى DNS والموجّه واتصال HTTPS والخادم. اكتب بجانب كل خطوة ما الذي لا تثبته.',href:'course.html?c=networking-fundamentals'},
+    programming:{title:'أنشئ صفحة تعريف بسيطة',desc:'اكتب صفحة بعنوان وفقرة ونموذج تواصل بعناوين واضحة. راجع هل يمكن استخدام النموذج بلوحة المفاتيح.',href:'course.html?c=html-fundamentals'},
+    ai:{title:'تحقق من إجابة نموذج',desc:'اكتب سؤالًا غير حساس، ثم استخرج ادعاءً واحدًا وقارنه بمصدر أولي. سجّل ما صح وما لم يُتحقق منه.',href:'study-course.html?c=ai-basics'},
+    business:{title:'اختبر مشكلة قبل بناء الحل',desc:'اكتب ثلاثة أسئلة مقابلة محايدة لمشكلة افتراضية. افصل بين ما قاله العميل وما استنتجته.',href:'study-course.html?c=business-basics'},
+    finance:{title:'ابنِ ميزانية افتراضية',desc:'استخدم أرقامًا خيالية للدخل والمصروف والادخار، ثم قارن المجموع بالدخل.',href:'study-course.html?c=finance-basics'}
   };
   const buildProject=deptId=>{
     const p=projectData[deptId];if(!p)return null;
@@ -52,7 +52,7 @@
     let checked=false;try{checked=JSON.parse(localStorage.getItem('devvault_project_checks_v1')||'{}')[deptId]===true}catch(_){}
     const label=$('label','project-check'),input=document.createElement('input');input.type='checkbox';input.checked=checked;label.append(input,$('span','',checked?'سجلت أنني أنجزت التطبيق':'أنجزته؟ علّم هذا المربع على هذا الجهاز'));
     input.addEventListener('change',()=>{let saved={};try{saved=JSON.parse(localStorage.getItem('devvault_project_checks_v1')||'{}')}catch(_){}saved[deptId]=input.checked;localStorage.setItem('devvault_project_checks_v1',JSON.stringify(saved));label.querySelector('span').textContent=input.checked?'سجلت أنني أنجزت التطبيق':'أنجزته؟ علّم هذا المربع على هذا الجهاز';});
-    card.append(label);const a=$('a','text-link','افتح الدرس المرتبط ←');a.href='course.html?c='+encodeURIComponent(p.lesson);card.append(a);return card;
+    card.append(label);const a=$('a','text-link','افتح الدرس المرتبط ←');a.href=p.href;card.append(a);return card;
   };
   const buildBusinessSimulator=()=>{
     const box=$('section','business-simulator');box.append($('p','eyebrow','مختبر افتراضي · لا يحفظ أرقامك'),$('h2','learning-section-title','جرّب نقطة التعادل'));
