@@ -462,13 +462,19 @@
       return d;
     }
     if (type === 'refs') {
-      const ul = el('ul', 'refs');
-      v.forEach(([t, u]) => {
-        const li = el('li'), a = link(u, t, 'text-emerald-400 hover:underline');
+      const list = el('div', 'refs resource-list');
+      v.forEach(([t, u, why, language, access, verified]) => {
+        const card = el('article', 'resource-card');
+        const a = link(u, t, 'resource-link');
         a.target = '_blank'; a.rel = 'noopener noreferrer';
-        li.append(a); ul.append(li);
+        card.append(el('h4', 'font-semibold mb-2', t), el('p', 'leading-7', why || 'مرجع مرتبط بموضوع هذه الدورة؛ افتح الجزء المطابق للدرس.'), a);
+        if (language || access || verified) {
+          const notes = [language && 'اللغة: ' + language, access && 'الوصول: ' + access, verified && 'تاريخ التحقق: ' + verified].filter(Boolean);
+          card.append(el('p', 'resource-meta', notes.join(' · ')));
+        }
+        list.append(card);
       });
-      return ul;
+      return list;
     }
     if (type === 'prob') {
       const d = el('div', 'rounded-xl border border-slate-800 bg-slate-900 p-4 my-4');
