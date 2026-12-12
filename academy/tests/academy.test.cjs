@@ -85,7 +85,7 @@ const once=JSON.stringify(S.load());S.migrate();assert.equal(JSON.stringify(S.lo
 resetMemory();S.migrate();
 assert.equal(S.stageUnlocked(0),true);
 assert.equal(S.stageUnlocked(1),false);
-for(const id of C.stageById['stage-0'].courses){S.registerActivities(id,['a','quiz']);S.setActivity(id,'a',true);S.setActivity(id,'quiz',true);S.recordQuiz(id,{score:7,total:10,percent:70});}
+for(const id of C.stageById['stage-0'].courses){S.registerActivities(id,['a','quiz']);S.setActivity(id,'a',true);S.setActivity(id,'quiz',true);S.recordQuiz(id,{score:9,total:10,percent:90});}
 assert.equal(S.targetReady('stage-0'),true);
 S.recordAssessment('stage-0',{overall:90,current:90,retention:100,passed:true});
 assert.equal(S.stageUnlocked(1),true);
