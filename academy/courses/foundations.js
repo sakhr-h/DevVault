@@ -1,4 +1,6 @@
 (() => {
+  window.COURSES = window.COURSES || {};
+
   const resources = {
     computer: [
       ['TryHackMe: Pre Security','https://tryhackme.com/path/outline/presecurity','يجمع أساسيات الحاسب وأنظمة التشغيل والشبكات والويب في مسار مناسب لمن يبدأ من الصفر.','English','راجع متطلبات التسجيل داخل الموقع','2026-12-12'],
