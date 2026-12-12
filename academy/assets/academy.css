@@ -1028,3 +1028,53 @@ body { background: var(--bg); color: var(--fg); }
   .visual-step + .visual-step { border-left: 0; border-top: 1px solid var(--border); padding-left: 0; }
 }
 
+
+
+/* Guided multi-department learning */
+.departments-section { margin-block: 2.5rem; }
+.department-grid,.learn-course-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:1rem; }
+.department-card,.learn-course-card,.today-panel,.study-lesson,.study-quiz,.resource-card,.learning-example,.learning-practice,.learning-caution { background:var(--bg-elevated); border:1px solid var(--border); border-radius:var(--radius-lg); padding:1.25rem; }
+.department-card h2,.learn-course-card h2,.resource-card h3,.learning-example h3,.learning-practice h3,.learning-caution h3 { margin:.25rem 0 .65rem; color:var(--fg); font-size:1.05rem; }
+.department-card p,.learn-course-card p,.resource-card p,.learning-example p,.learning-caution p { color:var(--fg-muted); line-height:1.8; }
+.learning-home { padding-block:2.25rem 5rem; max-width:78rem; }
+.learning-title { max-width:19ch; margin:.35rem 0 1rem; font-size:clamp(2rem,5vw,3.2rem); line-height:1.25; }
+.learning-intro { max-width:66ch; margin-bottom:2rem; color:var(--fg-muted); line-height:1.9; }
+.learning-section-title { margin:1.5rem 0 .75rem; font-size:1.35rem; color:var(--fg); }
+.learning-footnote,.resource-meta { color:var(--fg-subtle); font-size:.83rem; line-height:1.75; }
+.learn-course-heading { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+.learn-course-heading h2 { flex:1 1 12rem; }
+.status-pill { border:1px solid var(--border); border-radius:999px; padding:.2rem .65rem; font-size:.8rem; }
+.resource-card { margin-block:1.5rem; border-inline-start:3px solid var(--accent); }
+.resource-card .eyebrow { color:var(--fg-subtle); font-size:.72rem; letter-spacing:.04em; }
+.resource-link,.text-link { display:inline-flex; margin-top:.5rem; color:var(--accent-strong); font-weight:600; text-underline-offset:3px; }
+.study-lesson-nav { display:flex; gap:.5rem; overflow:auto; padding:.8rem 0; margin-block:1rem; }
+.study-lesson-tab,.secondary-button,.primary-button { font:inherit; cursor:pointer; }
+.study-lesson-tab { flex:0 0 auto; border:1px solid var(--border); border-radius:3px; padding:.65rem .8rem; color:var(--fg); background:var(--bg-elevated); }
+.study-lesson-tab.active { border-color:var(--accent); background:var(--accent-soft); }
+.study-lesson,.study-quiz { margin-block:1rem; padding:clamp(1rem,3vw,2rem); }
+.lesson-teach { max-width:75ch; color:var(--fg); line-height:2; }
+.visual-flow { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; list-style:none; padding:0; margin:1.25rem 0; border:1px solid var(--border); border-radius:4px; background:var(--bg-card); }
+.visual-step { padding:1rem; }
+.visual-step + .visual-step { border-inline-start:1px solid var(--border); }
+.visual-step-index,.department-number { color:var(--fg-subtle); font:600 .75rem 'JetBrains Mono',monospace; }
+.visual-step h3 { margin:.5rem 0; }
+.visual-step p { color:var(--fg-muted); line-height:1.75; }
+.learning-example { background:#f3f0ea; }
+.learning-caution { border-inline-start:3px solid var(--warning); }
+.learning-practice ol { line-height:2; }
+.study-actions { display:flex; flex-wrap:wrap; gap:.65rem; margin-top:1.25rem; }
+.primary-button,.secondary-button { border:1px solid var(--border-strong); border-radius:3px; padding:.65rem 1rem; background:var(--bg-elevated); color:var(--fg); }
+.primary-button { background:var(--accent); color:#fff; border-color:var(--accent); }
+.primary-button:disabled { opacity:.7; cursor:default; }
+.quiz-choice-list { display:grid; gap:.5rem; margin-block:1rem; }
+.quiz-choice-list button { text-align:start; font:inherit; padding:.75rem 1rem; border:1px solid var(--border); border-radius:3px; background:var(--bg-elevated); color:var(--fg); cursor:pointer; }
+.quiz-feedback { min-height:1.5em; line-height:1.8; }
+.quiz-feedback.good { color:#3b654d; }
+.quiz-feedback.review { color:var(--danger); }
+.mastery-note { padding:1rem; background:#e9eee8; color:#365642; }
+@media(max-width:42rem) {
+ .learning-home { padding-block:1.25rem 3rem; }
+ .visual-flow { grid-template-columns:1fr; }
+ .visual-step + .visual-step { border-inline-start:0; border-top:1px solid var(--border); }
+ .study-lesson,.study-quiz,.today-panel { padding:1rem; }
+}
