@@ -15,7 +15,13 @@
     if (!response.ok) throw new Error(body.msg || body.error_description || body.message || 'تعذر الاتصال بخدمة الحسابات.');
     return body;
   };
-  const signUp = (email, password) => api('/auth/v1/signup', { method:'POST', body:JSON.stringify({ email, password }) });
+  const redirectUrl = () => {
+    const configuredRedirect = String(cfg.authRedirectUrl || '').trim();
+    if (configuredRedirect) return configuredRedirect;
+    const base = location.pathname.includes('/academy/') ? location.pathname.split('/academy/')[0] : '';
+    return `${location.origin}${base}/academy/auth.html`;
+  };
+  const signUp = (email, password, fullName = '') => api('/auth/v1/signup', { method:'POST', body:JSON.stringify({ email, password, data: fullName ? { full_name: fullName } : {}, options: { email_redirect_to: redirectUrl() } }) });
   const signIn = (email, password) => api('/auth/v1/token?grant_type=password', { method:'POST', body:JSON.stringify({ email, password }) });
   const recover = email => api('/auth/v1/recover', { method:'POST', body:JSON.stringify({ email }) });
   const signOut = () => api('/auth/v1/logout', { method:'POST' }).catch(() => {}).finally(() => write(null));
@@ -38,12 +44,27 @@
     bar.innerHTML=`<span>مسجل الدخول: ${safeText(user.email)}</span><button type="button" data-signout>تسجيل الخروج</button>`;
     document.body.prepend(bar); bar.querySelector('[data-signout]').onclick=async()=>{await signOut(); location.href='auth.html?next='+encodeURIComponent(next());};
   }
+  async function acceptVerificationHash() {
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ''));
+    const accessToken = hash.get('access_token');
+    if (!accessToken) return false;
+    try {
+      const response = await fetch(`${String(cfg.supabaseUrl).replace(/\/$/, '')}/auth/v1/user`, { headers: { apikey: cfg.supabaseKey, Authorization: `Bearer ${accessToken}` } });
+      const user = await response.json();
+      if (!response.ok || !user?.id) throw new Error('تعذر تأكيد البريد. افتح الرابط من الرسالة مرة أخرى.');
+      write({ access_token: accessToken, token_type: hash.get('token_type') || 'bearer', expires_in: Number(hash.get('expires_in') || 3600), user });
+      history.replaceState({}, document.title, `${location.pathname}?next=${encodeURIComponent('index.html')}`);
+      message('تم تأكيد البريد وتسجيل الدخول بنجاح.', 'ok');
+      setTimeout(() => { location.href = 'index.html'; }, 700);
+      return true;
+    } catch (err) { message(err.message, 'error'); return true; }
+  }
   function authForm() {
     const form=document.querySelector('[data-auth-form]'); if(!form) return;
-    form.addEventListener('submit', async e=>{e.preventDefault(); const fd=new FormData(form); const mode=fd.get('mode'); const email=String(fd.get('email')||'').trim(); const password=String(fd.get('password')||''); if(!/^\S+@\S+\.\S+$/.test(email)){message('اكتب بريدًا إلكترونيًا صحيحًا.','error');return} if(password.length<8 && mode!=='recover'){message('كلمة المرور يجب أن تكون 8 أحرف على الأقل.','error');return} try { if(mode==='recover'){await recover(email);message('إذا كان البريد مسجلًا ستصلك رسالة استعادة.','ok');return} const data=mode==='signup'?await signUp(email,password):await signIn(email,password); if(data.access_token){write(data)} message(mode==='signup'?'تم إنشاء الحساب. راجع بريدك إذا طلب التأكيد.':'تم تسجيل الدخول.','ok'); setTimeout(()=>location.href=new URLSearchParams(location.search).get('next')||'index.html',500); } catch(err){message(err.message,'error')} });
-    document.querySelectorAll('[data-auth-mode]').forEach(button=>button.onclick=()=>{form.querySelector('[name=mode]').value=button.dataset.authMode; form.querySelector('[type=submit]').textContent=button.dataset.authMode==='signup'?'إنشاء الحساب':button.dataset.authMode==='recover'?'إرسال رابط الاستعادة':'تسجيل الدخول';});
+    form.addEventListener('submit', async e=>{e.preventDefault(); const fd=new FormData(form); const mode=fd.get('mode'); const email=String(fd.get('email')||'').trim(); const password=String(fd.get('password')||''); const fullName=String(fd.get('full_name')||'').trim(); if(!/^\S+@\S+\.\S+$/.test(email)){message('اكتب بريدًا إلكترونيًا صحيحًا.','error');return} if(mode==='signup' && fullName.length<2){message('اكتب اسمك ليظهر في حسابك.','error');return} if(password.length<8 && mode!=='recover'){message('كلمة المرور يجب أن تكون 8 أحرف على الأقل.','error');return} try { if(mode==='recover'){await recover(email);message('إذا كان البريد مسجلًا ستصلك رسالة استعادة.','ok');return} const data=mode==='signup'?await signUp(email,password,fullName):await signIn(email,password); if(data.access_token){write(data)} message(mode==='signup'?'تم إنشاء الحساب. افتح رسالة التأكيد لإكمال الدخول.':'تم تسجيل الدخول بنجاح.','ok'); if(data.access_token) setTimeout(()=>location.href=new URLSearchParams(location.search).get('next')||'index.html',700); } catch(err){message(err.message==='Invalid login credentials'?'البريد أو كلمة المرور غير صحيحة.':err.message,'error')} });
+    document.querySelectorAll('[data-auth-mode]').forEach(button=>button.onclick=()=>{const mode=button.dataset.authMode; form.querySelector('[name=mode]').value=mode; form.classList.toggle('is-signup',mode==='signup'); form.querySelector('[data-name-field]').hidden=mode!=='signup'; form.querySelector('[name=full_name]').required=mode==='signup'; form.querySelector('[type=submit]').textContent=mode==='signup'?'إنشاء الحساب':mode==='recover'?'إرسال رابط الاستعادة':'تسجيل الدخول'; document.querySelector('[data-auth-title]').textContent=mode==='signup'?'إنشاء حساب جديد':mode==='recover'?'استعادة كلمة المرور':'تسجيل الدخول'; document.querySelectorAll('[data-auth-mode]').forEach(item=>item.setAttribute('aria-pressed',item===button?'true':'false')); message('');});
   }
-  async function guard() { setupNotice(); if(page==='auth'){authForm();return} if(!configured){return} if(!read() && cfg.authRequired){location.replace(`auth.html?next=${encodeURIComponent(next())}`);return} mountAccount(); }
+  async function guard() { setupNotice(); if(page==='auth'){authForm(); if(configured) await acceptVerificationHash(); return} if(!configured){return} if(!read() && cfg.authRequired){location.replace(`auth.html?next=${encodeURIComponent(next())}`);return} mountAccount(); }
   window.DevVaultAuth=Object.freeze({ configured, signUp, signIn, signOut, recover, syncProgress, getSession:read });
   document.addEventListener('DOMContentLoaded', guard);
 })();

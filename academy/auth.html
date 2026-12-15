@@ -1,1 +1,54 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تسجيل الدخول | DevVault</title><link rel="stylesheet" href="assets/academy.css"><style>.auth-page{min-height:100vh;display:grid;place-items:center;padding:1rem;background:var(--bg)}.auth-card{width:min(100%,30rem);background:var(--bg-elevated);border:1px solid var(--border);border-radius:1rem;padding:1.5rem;box-shadow:0 15px 40px #0002}.auth-card h1{margin-top:0}.auth-card label{display:grid;gap:.35rem;margin:.8rem 0}.auth-card input{padding:.7rem;border:1px solid var(--border);border-radius:.5rem;background:var(--bg);color:var(--fg);font:inherit}.auth-card button{padding:.7rem 1rem;border:1px solid var(--accent);border-radius:.5rem;background:var(--accent);color:#fff;font:inherit;cursor:pointer}.auth-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:1rem}.auth-actions button[data-auth-mode]{background:transparent;color:var(--accent)}[data-auth-message]{min-height:1.6rem}.auth-setup-notice,.account-bar{padding:.55rem 1rem;text-align:center;background:#fff0d9;color:#704131}.account-bar{display:flex;justify-content:center;gap:1rem;align-items:center;background:#e6f3e8;color:#286044}.account-bar button{border:0;background:transparent;color:inherit;cursor:pointer}</style></head><body class="auth-page" data-page="auth"><main class="auth-card"><p class="eyebrow">DEVVAULT / ACADEMY</p><h1>دخول حقيقي للأكاديمية</h1><p>استخدم بريدك الإلكتروني لحفظ تقدمك عند ربط Supabase.</p><form data-auth-form><input type="hidden" name="mode" value="signin"><label>البريد الإلكتروني<input name="email" type="email" autocomplete="email" required></label><label>كلمة المرور<input name="password" type="password" minlength="8" autocomplete="current-password" required></label><button type="submit">تسجيل الدخول</button><p data-auth-message role="status"></p></form><div class="auth-actions"><button type="button" data-auth-mode="signup">إنشاء حساب</button><button type="button" data-auth-mode="recover">نسيت كلمة المرور؟</button></div><p><a href="index.html">العودة للأكاديمية</a></p></main><script src="config.js"></script><script src="assets/auth.js"></script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>الحساب | DevVault Academy</title>
+  <link rel="stylesheet" href="assets/academy.css">
+  <style>
+    .auth-page{min-height:100vh;display:grid;place-items:center;padding:1.25rem;background:var(--bg)}
+    .auth-card{width:min(100%,32rem);background:var(--bg-elevated);border:1px solid var(--border);border-radius:1rem;padding:clamp(1.25rem,4vw,2rem);box-shadow:0 15px 40px #0002}
+    .auth-card h1{margin:.15rem 0 .45rem;font-size:clamp(1.7rem,5vw,2.3rem)}
+    .auth-lead{margin:0 0 1.35rem;color:var(--fg-muted);line-height:1.75}
+    .auth-card label{display:grid;gap:.4rem;margin:.85rem 0;font-weight:600}
+    .auth-card input{width:100%;padding:.78rem .85rem;border:1px solid var(--border);border-radius:.55rem;background:var(--bg);color:var(--fg);font:inherit}
+    .auth-card button{padding:.78rem 1rem;border:1px solid var(--accent);border-radius:.55rem;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+    .auth-submit{width:100%;margin-top:.45rem;font-weight:700}
+    .auth-switch{display:flex;gap:.55rem;margin:1rem 0 .25rem;padding:.25rem;background:var(--bg-card);border-radius:.65rem}
+    .auth-switch button{flex:1;background:transparent;color:var(--fg-muted);border-color:transparent}
+    .auth-switch button[aria-pressed="true"]{background:var(--bg-elevated);color:var(--accent-strong);border-color:var(--border);box-shadow:0 2px 8px #0001}
+    .auth-secondary{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap;margin-top:.7rem}
+    .auth-secondary button{padding:.25rem .4rem;border:0;background:transparent;color:var(--accent-strong);text-decoration:underline}
+    [data-auth-message]{min-height:1.6rem;margin:.8rem 0 0;text-align:center}.auth-card [data-auth-message][data-kind="error"]{color:var(--danger)}.auth-card [data-auth-message][data-kind="ok"]{color:#286044}
+    .auth-setup-notice,.account-bar{padding:.55rem 1rem;text-align:center;background:#fff0d9;color:#704131}.account-bar{display:flex;justify-content:center;gap:1rem;align-items:center;background:#e6f3e8;color:#286044}.account-bar button{border:0;background:transparent;color:inherit;cursor:pointer}
+  </style>
+</head>
+<body class="auth-page" data-page="auth">
+  <main class="auth-card">
+    <p class="eyebrow">DEVVAULT / ACADEMY</p>
+    <h1 data-auth-title>تسجيل الدخول</h1>
+    <p class="auth-lead">ادخل لحفظ تقدمك في الأكاديمية ومتابعة الدروس من أي جهاز.</p>
+    <div class="auth-switch" role="group" aria-label="نوع العملية">
+      <button type="button" data-auth-mode="signin" aria-pressed="true">تسجيل الدخول</button>
+      <button type="button" data-auth-mode="signup" aria-pressed="false">إنشاء حساب جديد</button>
+    </div>
+    <form data-auth-form>
+      <input type="hidden" name="mode" value="signin">
+      <label data-name-field hidden>الاسم
+        <input name="full_name" type="text" autocomplete="name" placeholder="اكتب اسمك">
+      </label>
+      <label>البريد الإلكتروني
+        <input name="email" type="email" autocomplete="email" required>
+      </label>
+      <label>كلمة المرور
+        <input name="password" type="password" minlength="8" autocomplete="current-password" required>
+      </label>
+      <button class="auth-submit" type="submit">تسجيل الدخول</button>
+      <p data-auth-message role="status" aria-live="polite"></p>
+    </form>
+    <div class="auth-secondary"><button type="button" data-auth-mode="recover">نسيت كلمة المرور؟</button><a href="index.html">العودة للأكاديمية</a></div>
+  </main>
+  <script src="config.js"></script>
+  <script src="assets/auth.js"></script>
+</body>
+</html>
