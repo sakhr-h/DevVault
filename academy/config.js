@@ -1,6 +1,5 @@
-/* Public client configuration only. Never place a Supabase secret/service_role key here. */
 window.DEVVAULT_CONFIG = Object.freeze({
-  supabaseUrl: '',
-  supabaseKey: '',
+  supabaseUrl: 'https://olcpaxnrmzxjayrpjxrc.supabase.co',
+  supabaseKey: 'sb_publishable_20xI-6MqTUBx6IHJJM1Dew_dImXZrvC',
   authRequired: true
 });
