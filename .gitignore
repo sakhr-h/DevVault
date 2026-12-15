@@ -1,0 +1,10 @@
+# Generated media is kept locally or in a release store, not in the source repository.
+video-output/
+*.mp4
+*.wav
+*.mov
+
+# Local Supabase/secret configuration must never be committed.
+academy/config.local.js
+.env
+.env.*

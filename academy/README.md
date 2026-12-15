@@ -31,3 +31,6 @@ node academy/tests/academy.test.cjs
 ```
 
 Also run `node --check` on Academy JavaScript and verify the UI at 320, 375, 768, 1024, and 1440 CSS pixels.
+## تسجيل الدخول والمزامنة
+
+تسجيل الدخول في الأكاديمية أصبح حقيقيًا عبر Supabase Auth بالبريد الإلكتروني وكلمة المرور. لا تضع مفتاح `service_role` أو أي مفتاح سري في المستودع. أنشئ نسخة محلية من `config.example.js` باسم `config.js` وضع رابط المشروع والمفتاح العام `sb_publishable_...` فقط، ثم نفّذ `supabase/schema.sql` من SQL Editor. سيحفظ الموقع تقدم المستخدم في `academy_progress` عبر سياسات RLS التي تسمح للمستخدم بقراءة وتحديث سجله فقط.

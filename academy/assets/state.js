@@ -59,7 +59,9 @@
   function load() { return migrate(); }
   function save(input) {
     const state = normalize(input); state.profile.updatedAt = now();
-    storage().setItem(KEY, JSON.stringify(state)); return state;
+    storage().setItem(KEY, JSON.stringify(state));
+    if (typeof window !== 'undefined' && window.DevVaultAuth?.syncProgress) window.DevVaultAuth.syncProgress(state);
+    return state;
   }
   function update(fn) { const state = load(); fn(state); return save(state); }
   function preference(name, value) {

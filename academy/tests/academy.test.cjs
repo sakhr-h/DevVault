@@ -32,8 +32,14 @@ for(const [id,course] of Object.entries(courseContent)){
   assert.ok(new Set(course.quiz.map(q=>q.a)).size>1,`${id} correct answers are distributed`);
   course.quiz.forEach(q=>assert.ok(Number.isInteger(q.a)&&q.a>=0&&q.a<q.o.length,`${id} answer key is valid`));
   const text=JSON.stringify(course.sections);
-  assert.match(text,/Current accuracy note/,`${id} includes reviewed technical guidance`);
+  assert.ok(text.length > 120,`${id} includes a substantive lesson explanation`);
+  assert.match(text,/safe|authorized|approved|verify|evidence|risk/i,`${id} includes safety or verification guidance`);
   assert.match(text,/https:\/\//,`${id} includes official references`);
+  for (const snippet of (course.snippets || [])) {
+    assert.ok(String(snippet.code || '').trim(),`${id} has non-empty code examples`);
+    assert.ok(String(snippet.why || '').trim(),`${id} explains each code example`);
+    assert.equal(String(snippet.code || '').includes('{{'),false,`${id} has no unresolved code placeholder`);
+  }
 }
 
 for (const target of [...C.stages.slice(0,5), ...C.tracks]) {

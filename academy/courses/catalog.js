@@ -65,15 +65,15 @@ D.forEach((d,i)=>{
   {q:'What is a sound analysis practice?',o:['Corroborate packet observations with endpoint and server logs','Assume one packet proves compromise','Capture all interfaces indefinitely','Publish the raw trace'],a:0,e:'Context and corroborating evidence help prevent false conclusions.'}
  ]};
  const quiz=quizBank[d.id]||d.quiz||[];
- const overview=[['p',d.learn],['h','Current accuracy note'],['p',accuracyNotes[d.id]],['h','LAB ONLY — Defensive learning'],['warn','Authorized scope only',['Use course concepts only in an isolated lab or systems covered by written authorization. No attack execution or live targets are part of this course.'],'يرجى تطبيق المفاهيم داخل مختبر معزول أو أنظمة يشملها تصريح مكتوب فقط.']];
+ const overview=[['h','What you will understand'],['p',d.learn],['h','Keep practice safe'],['p','Use a fictional example, a local lab, or a system you are explicitly authorized to use. Stop if the scope is unclear.'],['ar','ابدأ بالفكرة، ثم شاهد المثال، وبعدها جرّب الخطوات الآمنة.']];
  const sections=[
- mkSection('overview','Overview','Course overview',overview),
- mkSection('practice','Practice','Safe practical exercise',[['ol',d.practice||['Confirm scope and baseline.','Work with approved lab material.','Record observations and a defensive next step.']]].concat((d.snippets||[]).map(x=>['cmd',x]))),
- mkSection('concepts','Core concepts','Core concepts',[['p',d.learn],['ul',[d.risks,d.detect,d.mitigate]]]),
- mkSection('threat-model','Threat mechanics','Threat mechanics and trust boundaries',[['p',d.risks],['h','What defenders should know'],['ul',[d.detect,d.mitigate]]]),
- mkSection('detection','Detection','Detection and investigation',[['p',d.detect],['ol',['Establish authorized scope and a known-good baseline.','Collect only the minimum evidence needed.','Record timestamps, source, and confidence.','Corroborate with independent logs or asset owners.','Escalate through the approved incident process.']]]),
- mkSection('mitigation','Mitigation','Mitigation and safe operations',[['p',d.mitigate],['h','Defensive checklist'],['ul',['Use least privilege and keep systems updated.','Document ownership, scope, and stop conditions.','Protect notes and captured data with access controls and retention limits.','Review relevant official documentation before operational changes.']]]),
- mkSection('quiz','Review & quiz','Knowledge check',[['h','Official references'],['refs',refs],['h','Interactive quiz'],['quiz']])
+ mkSection('overview','Start here','Start with the main idea',overview),
+ mkSection('concepts','See the idea','See the idea at a glance',[['p',accuracyNotes[d.id]]]),
+ mkSection('practice','Try it','Try a safe example',[['p','Follow these steps in order. The example uses fictional or approved material; it does not contact a real target.'],['ol',d.practice||['Confirm the lab scope.','Work with approved sample material.','Write down what you observed and what you still need to verify.']]].concat((d.snippets||[]).map(x=>['cmd',x]))),
+ mkSection('threat-model','Risks','What can go wrong',[['p',d.risks]]),
+ mkSection('detection','Check it','How to check your understanding',[['p',d.detect],['h','Use this simple check'],['ol',['What did you directly observe?','What are you inferring from it?','What second source could confirm or challenge that interpretation?']]]),
+ mkSection('mitigation','Make it safer','How to reduce the risk',[['p',d.mitigate],['h','Before you finish'],['p','Name the control, the person responsible for it, and one safe way to verify that it worked.']]),
+ mkSection('quiz','Review','Check what you learned',[['p','Answer from memory first. Read the feedback after each answer; you need 70% on this quiz to make the stage review available.'],['h','Official references'],['refs',refs],['quiz']])
  ];
  const category=({osint:'OSINT',beef:'Browser Security','file-threats':'Threat Analysis',kali:'Linux','network-defenses':'Network Defense',scanning:'Assessment',wireless:'Wireless',wireshark:'Traffic Analysis'}[d.id] || 'Security & Development');
  window.COURSES[d.id]={num:d.num,title:d.title,level:'Beginner',category,duration:'35–55 minutes',desc:d.desc,ar:'يركّز هذا الدرس على الفهم والتحليل الدفاعي ضمن نطاق مصرح به فقط. لا تختبر أنظمة أو شبكات دون تصريح مكتوب.',sections,quiz};
